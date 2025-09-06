@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K Sreshta | ML/AI & Full-Stack Developer Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F0DDD6;
+            --accent: #6366f1;
+            --accent-light: #a5b4fc;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .neural-network {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .neural-node {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: flow 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes flow {
+            0% { transform: scaleX(0); opacity: 0; }
+            50% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(0); opacity: 0; }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.1) 0%, 
+                rgba(165, 180, 252, 0.05) 50%, 
+                transparent 100%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent); }
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 3px;
+            transition: width 2s ease-in-out;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        .glowing-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent), transparent);
+            animation: glow 4s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .icon-3d {
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .icon-3d:hover {
+            transform: rotateY(360deg) scale(1.2);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 40px 0;
+            }
+            .hero-section {
+                min-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div class="neural-network" id="neuralNetwork"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section gradient-bg relative">
+        <div class="container mx-auto px-4 z-10 relative">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 text-center lg:text-left mb-12 lg:mb-0">
+                    <div class="floating">
+                        <img src="https://page.gensparksite.com/v1/base64_upload/9dd5be76083e11d199446d24987f64a2" 
+                             alt="K Sreshta" 
+                             class="w-32 h-32 rounded-full mx-auto lg:mx-0 mb-6 shadow-2xl border-4 border-white">
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-4">
+                        <span class="text-gray-800">K</span> 
+                        <span class="text-indigo-600">Sreshta</span>
+                    </h1>
+                    <h2 class="text-2xl lg:text-3xl font-semibold text-gray-700 mb-6 typing-animation">
+                        Aspiring ML/AI & Full-Stack Developer
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6 max-w-2xl">
+                        Passionate about creating intelligent solutions through machine learning, natural language processing, and modern web technologies.
+                    </p>
+                    <div class="bg-white bg-opacity-80 p-6 rounded-lg shadow-lg mb-8 max-w-2xl">
+                        <p class="text-gray-700 italic">
+                            "From not knowing what engineers do and hating code, to growing into a tech enthusiast who always seeks advancements — my journey has been about curiosity, persistence, and transformation."
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#projects" class="btn-primary text-center">
+                            <i class="fas fa-code mr-2"></i>View Projects
+                        </a>
+                        <a href="https://page.gensparksite.com/get_upload_url/4966d695c873911327178a18f74d01558dbb9c4f87ce396e61622f58c8877290/default/0304af6f-69a0-47c2-93dd-e05fb4888dd1" 
+                           class="btn-outline text-center" target="_blank">
+                            <i class="fas fa-download mr-2"></i>Download Resume
+                        </a>
+                        <a href="#contact" class="btn-outline text-center">
+                            <i class="fas fa-envelope mr-2"></i>Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-96 h-96 relative">
+                            <!-- AI Brain Graphic -->
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#a5b4fc;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Neural Network Nodes -->
+                                <circle cx="50" cy="50" r="3" fill="url(#brainGradient)" class="neural-node">
+                                    <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="150" cy="50" r="3" fill="url(#brainGradient)" class="neural-node">
+                                    <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="100" cy="100" r="3" fill="url(#brainGradient)" class="neural-node">
+                                    <animate attributeName="r" values="3;6;3" dur="3s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="50" cy="150" r="3" fill="url(#brainGradient)" class="neural-node">
+                                    <animate attributeName="r" values="3;6;3" dur="2.2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="150" cy="150" r="3" fill="url(#brainGradient)" class="neural-node">
+                                    <animate attributeName="r" values="3;6;3" dur="2.8s" repeatCount="indefinite"/>
+                                </circle>
+                                <!-- Connections -->
+                                <line x1="50" y1="50" x2="150" y2="50" stroke="url(#brainGradient)" stroke-width="2" opacity="0.6">
+                                    <animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/>
+                                </line>
+                                <line x1="50" y1="50" x2="100" y2="100" stroke="url(#brainGradient)" stroke-width="2" opacity="0.6">
+                                    <animate attributeName="opacity" values="0.2;1;0.2" dur="3.5s" repeatCount="indefinite"/>
+                                </line>
+                                <line x1="150" y1="50" x2="100" y2="100" stroke="url(#brainGradient)" stroke-width="2" opacity="0.6">
+                                    <animate attributeName="opacity" values="0.2;1;0.2" dur="4s" repeatCount="indefinite"/>
+                                </line>
+                                <line x1="100" y1="100" x2="50" y2="150" stroke="url(#brainGradient)" stroke-width="2" opacity="0.6">
+                                    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.7s" repeatCount="indefinite"/>
+                                </line>
+                                <line x1="100" y1="100" x2="150" y2="150" stroke="url(#brainGradient)" stroke-width="2" opacity="0.6">
+                                    <animate attributeName="opacity" values="0.2;1;0.2" dur="3.2s" repeatCount="indefinite"/>
+                                </line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Elements -->
+        <div class="glowing-orb w-20 h-20 top-20 left-10"></div>
+        <div class="glowing-orb w-16 h-16 top-40 right-20"></div>
+        <div class="glowing-orb w-12 h-12 bottom-20 left-1/4"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding bg-white bg-opacity-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">About Me</h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Education</h3>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800">B.Tech in Computer Science Engineering</h4>
+                            <p class="text-gray-600">Presidency University, Bengaluru</p>
+                            <p class="text-sm text-gray-500">Nov 2022 – Aug 2026 | Current Semester: 7/8</p>
+                            <p class="text-indigo-600 font-semibold">GPA: 8.66/10.0</p>
+                            <div class="mt-3">
+                                <p class="text-sm text-gray-600"><strong>Coursework:</strong> C++, Python, Data Structures, Operating Systems, MySQL, Algorithms, Computer Organization and Architecture, Java, Git & GitHub</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Journey & Vision</h3>
+                        <p class="text-gray-700 mb-4">
+                            As a passionate computer science student, I specialize in artificial intelligence, machine learning, and full-stack development. My journey spans from data analysis and visualization to building intelligent systems that solve real-world problems.
+                        </p>
+                        <p class="text-gray-700">
+                            I'm particularly interested in the intersection of AI and healthcare, sustainable technology solutions, and creating user-centric applications that make a positive impact on society.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Experience</h2>
+            <div class="space-y-8">
+
+
+
+                <div class="card p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-indigo-600">AIML Intern</h3>
+                            <p class="text-gray-700 font-medium">InlignX Global Pvt Ltd , India</p>
+                        </div>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">June 2025 – July 2025</span>
+                    </div>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Built an end-to-end Streamlit web app for real-time sentiment analysis on Amazon product reviews.</li>
+                        <li>• Integrated rule-based (TextBlob) and ML-based (Naive Bayes + CountVectorizer) sentiment classification.</li>
+                        <li>• Processed and merged large-scale datasets (tens of thousands of reviews) for accurate insights.</li>
+                        <li>• Designed an interactive dashboard with Plotly, custom CSS, and a “Train a Model” tab for user-driven analysis.</li>
+                    </ul>
+                </div>
+
+
+                <div class="card p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-indigo-600">HR Intern</h3>
+                            <p class="text-gray-700 font-medium">CAMPUSX startup, Presidency University</p>
+                        </div>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Feb 2025 – June 2025</span>
+                    </div>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Compiled and analyzed HR/operational data for strategic reports using data visualization tools</li>
+                        <li>• Coordinated operations and technical teams, ensuring seamless workflow and efficiency</li>
+                        <li>• Identified process inefficiencies and implemented solutions to improve productivity</li>
+                        <li>• Enhanced inter-departmental communication and optimized workflows</li>
+                    </ul>
+                </div>
+                
+                <div class="card p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-indigo-600">Summer Internship Engineer Core</h3>
+                            <p class="text-gray-700 font-medium">Effervescence IIIT Allahabad</p>
+                        </div>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">July 2024 – Aug 2024</span>
+                    </div>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• Contributed to WellnessOasis website development integrating ML-driven insights</li>
+                        <li>• Utilized React, Flask, and TensorFlow for scalable platform development</li>
+                        <li>• Applied data-driven algorithms for predictive analytics</li>
+                        <li>• Earned recognition for outstanding performance in full-stack and AI integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="section-padding bg-white bg-opacity-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Research Work</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-8">
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-600">Product Review Sentiment Analysis: A
+Comparison Between Statistical Methods and Deep
+Learning Models</h3>
+                    <p class="text-sm text-gray-500 mb-4">March 2025 - Present</p>
+                    <p class="text-gray-700 mb-4">
+                        Conducting a comparative study of traditional ML models (Naive Bayes, Logistic Regression, Random Forest) and deep learning/transformer models (CNN, Bi-LSTM, BERT, XLNet) for e-commerce product reviews.
+                    </p>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Comparative study of statistical ML methods vs. deep learning and transformer models for product reviews.</li>
+                        <li>• Applied preprocessing techniques: normalization, tokenization, TF-IDF, and Bag-of-Words.</li>
+                        <li>• Explored hybrid approaches (CNN + BiGRU with attention) with emphasis on scalability, interpretability, and multilingual adaptability.</li>
+                    </ul>
+                </div>
+                
+                <div class="card p-8">
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-600">Sustainable Fluoride Removal</h3>
+                    <p class="text-sm text-gray-500 mb-4">Dec 2024 - Mar 2025</p>
+                    <p class="text-gray-700 mb-4">
+                        Research on plant-based biomaterials for sustainable fluoride removal, integrating ML models to analyze adsorption efficiency.
+                    </p>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Python-based accuracy calculations and data visualization</li>
+                        <li>• Statistical analysis using Excel and advanced preprocessing</li>
+                        <li>• Adsorption kinetics and predictive modeling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Technical Skills</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card p-8 text-center">
+                    <i class="fab fa-python text-4xl text-indigo-600 mb-4 icon-3d"></i>
+                    <h3 class="text-xl font-semibold mb-4">Programming Languages</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Python</span><span>95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>C++</span><span>90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>JavaScript</span><span>85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-8 text-center">
+                    <i class="fas fa-brain text-4xl text-indigo-600 mb-4 icon-3d"></i>
+                    <h3 class="text-xl font-semibold mb-4">ML/AI Frameworks</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>TensorFlow</span><span>90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>PyTorch</span><span>85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Scikit-Learn</span><span>95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-8 text-center">
+                    <i class="fab fa-react text-4xl text-indigo-600 mb-4 icon-3d"></i>
+                    <h3 class="text-xl font-semibold mb-4">Web Technologies</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>React</span><span>88%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>MongoDB</span><span>80%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>MySQL</span><span>85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-white bg-opacity-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Featured Projects</h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Quantum-Enhanced AI Multi-Agent System -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-atom text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">Quantum-Enhanced AI Multi-Agent System</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Jan 2025 - Present</p>
+                    <p class="text-gray-700 mb-4">
+                        Revolutionary supply chain optimization system leveraging quantum-inspired ML models with AI-driven automation, reinforcement learning-based route optimization, and predictive resource allocation.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">TypeScript</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Three.js</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Supabase</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">N8N</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MedChain AI -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">MedChain AI</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Dec 2024 - Feb 2025</p>
+                    <p class="text-gray-700 mb-4">
+                        AI and blockchain-powered health data management system ensuring secure, tamper-proof medical records with real-time AI-driven anomaly detection using Hugging Face models.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Blockchain</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">AI/ML</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Expo</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Tatum API</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Climate Change Analysis -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-globe-americas text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">AI-Driven Climate Insights</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">July 2024 - Nov 2024</p>
+                    <p class="text-gray-700 mb-4">
+                        Machine learning model analyzing climate data to predict temperature variations, extreme weather events, and long-term environmental trends with interactive visualizations.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Python</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">TensorFlow</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Matplotlib</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Plotly</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte/climate-change-analysis" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Parkinson's Disease Detection -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-stethoscope text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">Parkinson's Disease Detection</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Sep 2024 - Oct 2024</p>
+                    <p class="text-gray-700 mb-4">
+                        Machine learning model using random forest classifier achieving 95% accuracy in early detection of Parkinson's disease through clinical and biomarker data analysis.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Python</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Scikit-Learn</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Random Forest</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">95% Accuracy</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Customer Churn Prediction -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-chart-line text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">Customer Churn Prediction</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">2024</p>
+                    <p class="text-gray-700 mb-4">
+                        Machine learning project predicting customer churn behavior based on demographic and transactional data using advanced data preprocessing and feature engineering techniques.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Python</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Pandas</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Scikit-Learn</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">ML Classification</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte/customer-churn-prediction" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MindMATE -->
+                <div class="card project-card p-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-brain text-2xl text-indigo-600 mr-3"></i>
+                        <h3 class="text-xl font-semibold">MindMATE (Ongoing)</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Ongoing Project</p>
+                    <p class="text-gray-700 mb-4">
+                        Human wellness website designed to help individuals track, manage, and improve their mental well-being through personalized insights and AI-driven resources.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Mental Health</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">AI Insights</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Wellness</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com/Sreshta13-byte" class="btn-outline text-sm">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Achievements & Certifications</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6 text-center">
+                    <i class="fab fa-ibm text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">IBM Deep Learning</h3>
+                    <p class="text-sm text-gray-600">Keras and TensorFlow (Jan 2025 - Present)</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-chart-bar text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Power BI Certification</h3>
+                    <p class="text-sm text-gray-600">Data Analysis and Visualization (Nov 2024 - Jan 2025)</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fab fa-dev text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">DevOps with IBM</h3>
+                    <p class="text-sm text-gray-600">Introduction to DevOps (Sep 2024 - Nov 2024)</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-code text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Web Development</h3>
+                    <p class="text-sm text-gray-600">HTML/CSS/JS IIIT Allahabad (July 2024 - Aug 2024)</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-robot text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Machine Learning</h3>
+                    <p class="text-sm text-gray-600">Internshala Certification (Dec 2022 - Feb 2023)</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <i class="fas fa-trophy text-3xl text-indigo-600 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Outstanding Performance</h3>
+                    <p class="text-sm text-gray-600">Recognition at IIIT Allahabad Internship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-white bg-opacity-50 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Let's Connect</h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-semibold mb-6 text-indigo-600">Get In Touch</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-indigo-600 text-xl mr-4"></i>
+                                <a href="mailto:sreshtakuntamukkala@gmail.com" class="text-gray-700 hover:text-indigo-600">
+                                    sreshtakuntamukkala@gmail.com
+                                </a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-linkedin text-indigo-600 text-xl mr-4"></i>
+                                <a href="https://www.linkedin.com/in/k-sreshta-792190259/" target="_blank" class="text-gray-700 hover:text-indigo-600">
+                                    LinkedIn Profile
+                                </a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-github text-indigo-600 text-xl mr-4"></i>
+                                <a href="https://github.com/Sreshta13-byte" target="_blank" class="text-gray-700 hover:text-indigo-600">
+                                    GitHub Profile
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t pt-6">
+                            <p class="text-gray-700 mb-4"><strong>Here is my resume:</strong></p>
+                            <a href="https://page.gensparksite.com/get_upload_url/4966d695c873911327178a18f74d01558dbb9c4f87ce396e61622f58c8877290/default/0304af6f-69a0-47c2-93dd-e05fb4888dd1" 
+                               class="btn-primary" target="_blank">
+                                <i class="fas fa-download mr-2"></i>Download Resume
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="card p-8">
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Circuit Line Graphics -->
+        <div class="circuit-line w-32 h-px top-20 right-10"></div>
+        <div class="circuit-line w-px h-24 bottom-40 left-20"></div>
+        <div class="glowing-orb w-8 h-8 top-32 left-1/3"></div>
+        <div class="glowing-orb w-6 h-6 bottom-24 right-1/4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg mb-4 italic">
+                "Always learning, always building — let's shape the future with technology."
+            </p>
+            <p class="text-gray-400">
+                © 2025 K Sreshta. Built with passion for AI and innovation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Network Background Animation
+        function createNeuralNetwork() {
+            const container = document.getElementById('neuralNetwork');
+            const nodes = [];
+            const connections = [];
+            
+            // Create nodes
+            for (let i = 0; i < 20; i++) {
+                const node = document.createElement('div');
+                node.className = 'neural-node';
+                node.style.left = Math.random() * 100 + '%';
+                node.style.top = Math.random() * 100 + '%';
+                node.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(node);
+                nodes.push(node);
+            }
+            
+            // Create connections
+            for (let i = 0; i < 15; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'neural-connection';
+                connection.style.left = Math.random() * 100 + '%';
+                connection.style.top = Math.random() * 100 + '%';
+                connection.style.width = Math.random() * 200 + 50 + 'px';
+                connection.style.transform = `rotate(${Math.random() * 360}deg)`;
+                connection.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(connection);
+                connections.push(connection);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createNeuralNetwork();
+            
+            // Animate skill bars on scroll
+            const observerOptions = {
+                threshold: 0.7
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll('.skill-progress');
+                        skillBars.forEach(bar => {
+                            bar.style.width = bar.style.width || '0%';
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+
+        // Contact form handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+        });
+    </script>
+</body>
+</html>
